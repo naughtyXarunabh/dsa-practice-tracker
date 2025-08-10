@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Practice Tracker</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-code"></i> DSA Practice Tracker</h1>
+            <p>Track your Data Structures and Algorithms practice progress</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+            <button class="tab-btn" data-tab="problems">Problems</button>
+            <button class="tab-btn" data-tab="analytics">Analytics</button>
+            <button class="tab-btn" data-tab="export">Export</button>
+        </nav>
+
+        <main>
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-tasks"></i>
+                        <h3>Total Problems</h3>
+                        <p id="total-problems">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Total Time</h3>
+                        <p id="total-time">0h 0m</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Streak</h3>
+                        <p id="current-streak">0 days</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Level</h3>
+                        <p id="current-level">Beginner</p>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h2>Recent Activity</h2>
+                    <div id="recent-problems" class="problems-list">
+                        <p class="no-data">No problems solved yet. Start by adding your first problem!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Problems Tab -->
+            <section id="problems" class="tab-content">
+                <div class="problems-header">
+                    <h2>Problem Management</h2>
+                    <button class="btn primary" onclick="openAddModal()">
+                        <i class="fas fa-plus"></i> Add Problem
+                    </button>
+                </div>
+
+                <div class="filters">
+                    <select id="filter-platform">
+                        <option value="">All Platforms</option>
+                        <option value="LeetCode">LeetCode</option>
+                        <option value="HackerRank">HackerRank</option>
+                        <option value="Codeforces">Codeforces</option>
+                        <option value="GeeksforGeeks">GeeksforGeeks</option>
+                        <option value="Others">Others</option>
+                    </select>
+                    <select id="filter-difficulty">
+                        <option value="">All Difficulties</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                    <input type="text" id="search-problems" placeholder="Search problems...">
+                </div>
+
+                <div id="problems-list" class="problems-container">
+                    <!-- Problems will be populated here -->
+                </div>
+            </section>
+
+            <!-- Analytics Tab -->
+            <section id="analytics" class="tab-content">
+                <h2>Progress Analytics</h2>
+                
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Problems Over Time</h3>
+                        <canvas id="progress-chart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Difficulty Distribution</h3>
+                        <canvas id="difficulty-chart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Platform Usage</h3>
+                        <canvas id="platform-chart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Monthly Progress</h3>
+                        <canvas id="monthly-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Export Tab -->
+            <section id="export" class="tab-content">
+                <h2>Export Progress</h2>
+                
+                <div class="export-options">
+                    <div class="export-card">
+                        <i class="fas fa-file-csv"></i>
+                        <h3>CSV Export</h3>
+                        <p>Export your progress as CSV for Excel/Google Sheets</p>
+                        <button class="btn secondary" onclick="exportCSV()">Download CSV</button>
+                    </div>
+                    
+                    <div class="export-card">
+                        <i class="fas fa-file-code"></i>
+                        <h3>JSON Export</h3>
+                        <p>Complete data backup in JSON format</p>
+                        <button class="btn secondary" onclick="exportJSON()">Download JSON</button>
+                    </div>
+                    
+                    <div class="export-card">
+                        <i class="fas fa-file-pdf"></i>
+                        <h3>PDF Report</h3>
+                        <p>Professional progress report with charts</p>
+                        <button class="btn secondary" onclick="exportPDF()">Download PDF</button>
+                    </div>
+                    
+                    <div class="export-card">
+                        <i class="fas fa-file-image"></i>
+                        <h3>Charts Export</h3>
+                        <p>Save individual charts as images</p>
+                        <button class="btn secondary" onclick="exportCharts()">Export Charts</button>
+                    </div>
+                </div>
+
+                <div class="import-section">
+                    <h3>Import Data</h3>
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                    <button class="btn primary" onclick="document.getElementById('import-file').click()">
+                        <i class="fas fa-upload"></i> Import JSON
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Problem Modal -->
+    <div id="add-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddModal()">&times;</span>
+            <h2>Add New Problem</h2>
+            <form id="add-problem-form">
+                <div class="form-group">
+                    <label for="problem-title">Problem Title *</label>
+                    <input type="text" id="problem-title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="problem-platform">Platform *</label>
+                    <select id="problem-platform" required>
+                        <option value="">Select Platform</option>
+                        <option value="LeetCode">LeetCode</option>
+                        <option value="HackerRank">HackerRank</option>
+                        <option value="Codeforces">Codeforces</option>
+                        <option value="GeeksforGeeks">GeeksforGeeks</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="problem-difficulty">Difficulty *</label>
+                    <select id="problem-difficulty" required>
+                        <option value="">Select Difficulty</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="problem-tags">Tags (comma-separated)</label>
+                    <input type="text" id="problem-tags" placeholder="e.g., array, two-pointers, sorting">
+                </div>
+                
+                <div class="form-group">
+                    <label for="problem-time">Time Spent (minutes)</label>
+                    <input type="number" id="problem-time" min="1" placeholder="30">
+                </div>
+                
+                <div class="form-group">
+                    <label for="problem-attempts">Number of Attempts</label>
+                    <input type="number" id="problem-attempts" min="1" value="1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="problem-notes">Notes</label>
+                    <textarea id="problem-notes" rows="3" placeholder="Solution approach, key insights..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="problem-link">Solution Link (optional)</label>
+                    <input type="url" id="problem-link" placeholder="https://...">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn primary">Add Problem</button>
+                    <button type="button" class="btn secondary" onclick="closeAddModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 DSA Practice Tracker. Built with ❤️ for the coding community.</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

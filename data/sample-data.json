@@ -1,0 +1,67 @@
+[
+  {
+    "id": "sample-1",
+    "title": "Two Sum",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "tags": ["array", "hash-table"],
+    "dateSolved": "2024-01-15",
+    "timeSpent": 15,
+    "attempts": 1,
+    "notes": "Used hash map to store complements. O(n) time complexity.",
+    "solutionLink": "https://leetcode.com/problems/two-sum/solutions/1",
+    "createdAt": "2024-01-15T10:30:00.000Z"
+  },
+  {
+    "id": "sample-2",
+    "title": "Valid Parentheses",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "tags": ["stack", "string"],
+    "dateSolved": "2024-01-16",
+    "timeSpent": 10,
+    "attempts": 1,
+    "notes": "Simple stack implementation. Push opening brackets, pop for closing.",
+    "solutionLink": "https://leetcode.com/problems/valid-parentheses/solutions/1",
+    "createdAt": "2024-01-16T14:20:00.000Z"
+  },
+  {
+    "id": "sample-3",
+    "title": "Merge Two Sorted Lists",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "tags": ["linked-list", "recursion"],
+    "dateSolved": "2024-01-17",
+    "timeSpent": 20,
+    "attempts": 2,
+    "notes": "Recursive approach. Base cases for empty lists.",
+    "solutionLink": "https://leetcode.com/problems/merge-two-sorted-lists/solutions/1",
+    "createdAt": "2024-01-17T09:45:00.000Z"
+  },
+  {
+    "id": "sample-4",
+    "title": "Maximum Subarray",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "tags": ["array", "dynamic-programming"],
+    "dateSolved": "2024-01-18",
+    "timeSpent": 25,
+    "attempts": 1,
+    "notes": "Kadane's algorithm. O(n) time, O(1) space.",
+    "solutionLink": "https://leetcode.com/problems/maximum-subarray/solutions/1",
+    "createdAt": "2024-01-18T16:30:00.000Z"
+  },
+  {
+    "id": "sample-5",
+    "title": "Binary Tree Inorder Traversal",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "tags": ["tree", "binary-tree", "depth-first-search"],
+    "dateSolved": "2024-01-19",
+    "timeSpent": 12,
+    "attempts": 1,
+    "notes": "Recursive inorder traversal. Left -> Root -> Right.",
+    "solutionLink": "https://leetcode.com/problems/binary-tree-inorder-traversal/solutions/1",
+    "createdAt": "2024-01-19T11:15:00.000Z"
+  }
+]
